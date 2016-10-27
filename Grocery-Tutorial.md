@@ -1,4 +1,4 @@
-This tutorial will give you a quick introduction of Ontop plugin for accessing a database about grocery items.
+This tutorial will give you a quick introduction of Ontop plugin.
 
 In this short tutorial you will:
 * learn how to work with Ontop UI,
