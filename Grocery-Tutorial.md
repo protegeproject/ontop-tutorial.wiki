@@ -1,9 +1,9 @@
-This tutorial will give you a quick introduction of Ontop plugin.
+This tutorial will give you a quick introduction of Ontop plugin. We are going to guide you step-by-step through the process of creating the mapping model and writing some queries against your domain model.
 
 In this short tutorial you will:
-* learn how to work with Ontop UI,
+* learn on how to work with the Ontop UI,
 * understand Ontop mapping language to create some Relational-to-RDF mappings,
-* make SPARQL queries and fetch the data following our domain knowledge.
+* make SPARQL queries and execute them to fetch the data.
 
 The estimated completion time: **30-45 minutes**.
 
@@ -13,17 +13,17 @@ The Ontop plugin is available through Protégé plugin auto-update, or by manual
 
 <img src="https://github.com/protegeproject/ontop-tutorial/raw/master/Ontop/protege-auto-update.png" width="500"/>
 
-Next, you need to download several resources:
+Next, you need to download several files:
 - [Standalone Grocery database (using H2)](https://github.com/protegeproject/ontop-tutorial/raw/master/Ontop/posc-grocery-h2.zip) -- alternative URL: https://git.io/vPjyj
 - [Grocery ontology](https://raw.githubusercontent.com/protegeproject/ontop-tutorial/master/Ontop/posc-groceries.owl) -- alternative URL: https://git.io/vPjSU
 - (optional) [Ontop mappings](https://raw.githubusercontent.com/protegeproject/ontop-tutorial/master/Ontop/posc-groceries.obda) -- alternative URL: https://git.io/vPjS8
 - (optional) [Query examples](https://raw.githubusercontent.com/protegeproject/ontop-tutorial/master/Ontop/posc-groceries.q) -- alternative URL: https://git.io/vPjSB
 
-We recommend you to download and use the first two files (the non-optional ones) and follow the instructions in this tutorial. You can then check your performance by comparing the results against the given solution files.
+(You might need to use "Save Link As..." in your browser if the download doesn't happen immediately)
 
 ## Running H2 Database
 
-Unzip the posc-grocery-h2.zip and navigate to its root directory using your favorite terminal application.
+Unzip the posc-grocery-h2.zip and navigate to its root directory using your favorite terminal application. Run the database using the given executable script.
 
 In Linux or UNIX systems:
 ```
@@ -37,7 +37,7 @@ In Windows:
 > h2.bat
 ```
 
-A browser window will appear with a welcoming page to H2 database. Fill out the connection parameters as below and select **Connect**.
+A browser window will appear with a welcoming page to H2 database. Fill out the connection parameters and select **Connect**.
 - Saved Settings: `Generic H2 (Server)`
 - Driver Class: `org.h2.Driver`
 - JDBC URL: `jdbc:h2:tcp://localhost/./data/posc-groceries`
@@ -46,11 +46,11 @@ A browser window will appear with a welcoming page to H2 database. Fill out the 
 
 <img src="https://github.com/protegeproject/ontop-tutorial/raw/master/Ontop/posc-grocery-h2.png" width="700"/>
 
-Our simple database has 2 tables: "CATALOG" and "STORE". Feel free to browse the table data.
+You should be able to access our simple database and its 2 tables: "CATALOG" and "STORE".
 
 ## STEP 1 - Starting Ontop
 
-Open the grocery ontology using Protégé and make sure it is the currently active ontology.
+Open the grocery ontology using Protégé and make sure it is currently the active ontology.
 
 To open the Ontop tab, select **Window > Tabs > Ontop Mappings**.
 
@@ -61,7 +61,7 @@ To open the Ontop tab, select **Window > Tabs > Ontop Mappings**.
 Go to **Preferences > JDBC Drivers** and select **Add**. Type the input parameters as below:
 - Description: `H2 Driver`
 - Class name: `org.h2.Driver`
-- Driver File (jar): (Select **Browse** and point to the H2 root directory and choose h2-1.4.191.jar)
+- Driver File (jar): (Select **Browse** and point to our previously H2 root directory and choose h2-1.4.191.jar)
 
 Select **OK** to finish and you should see the "H2 Driver" in the list with status "Ready".
 
@@ -69,7 +69,7 @@ Select **OK** to close the Preferences dialog.
 
 ## STEP 3 - Establish the Database Connection
 
-Return to the "Ontop Mappings" tab and make sure the sub-tab "Datasource manager" is selected. Fill out the parameters which is similar to our previous H2 database setup.
+Return to the "Ontop Mappings" tab and make sure the sub-tab "Datasource manager" is selected. Fill out the connection parameters. You might be noticing that the values are similar to our previous H2 database setup.
 - Connection URL: `jdbc:h2:tcp://localhost/./data/posc-groceries`
 - Database Username: `sa`
 - Database Password: (leave blank)
@@ -77,12 +77,12 @@ Return to the "Ontop Mappings" tab and make sure the sub-tab "Datasource manager
 
 Select the **Test Connection** and make sure you get a green message saying: "Connection is OK"
 
-## STEP 4 - Creating Class Declaration Mapping
+## STEP 4 - Creating Class Assertion Mapping
 
-Go to the next sub-tab "Mapping manager" where we are going to create several mappings for Ontop to understand the underlying database and the semantic link to the ontology.
+Go to the next sub-tab "Mapping manager" where we are going to create the mapping model. Ontop requires these mappings to understand the connection between the underlying data and the ontology.
 
 To create a new mapping, select the **Create** button and fill out the parameters as below and select **Accept** to save.
-- Mapping ID: `Fudge Mint Cookies`
+- Mapping ID: `Walkers Shortbread`
 - Target (Triples Template):
 ```
 :{UPCA} a :WalkersShortbreadItem
@@ -92,37 +92,37 @@ To create a new mapping, select the **Create** button and fill out the parameter
 select * from CATALOG where GROCERY_ITEM = 'Walkers Shortbread'
 ```
 
-> **Observe**: It is always better to know first your data. Typing the "Source (SQL Query)" first and run **Test SQL Query** will give you a better overview about the column names and the data they hold. If you run the SQL query above, you will see that there are 4 columns returned by that query, i.e., "UPCA", "GROCERY_ITEM", "STORE_ID", and "PRICE"
+> **Note**: It is better to know first your data. Typing the SQL query first and run **Test SQL Query** will give you the overview about the column names and the data values. Our SQL query will return you four columns, i.e., "UPCA", "GROCERY_ITEM", "STORE_ID", and "PRICE".
 
-> **Observe**: The ":{UPCA}" is called the column reference notation. The colon `:` sign indicates the default prefix label, such that Ontop will generate an IRI using the default prefix and the value from "UCPA" column. There will be a case where the colon sign is not being used, such that Ontop will use the value from the column directly.
+> **Note**: The `:{UPCA}` is called the column reference notation. The colon `:` character indicates the default prefix label. Later when Ontop processes this notation, it will generate an IRI based on the default prefix and the data from "UPCA" column.
 
-> **Observe**: The "a" is a short form of "rdf:type" used for class declaration.
+> **Note**: The `a` is a short form of `rdf:type` used for class assertion.
 
-> **Observe**: Ontop requires all entity names (i.e., from Classes, Properties, and Individuals) be present in the input ontology. Otherwise, it will complain as value missing and you won't be able to save the mapping.
+> **Note**: Ontop requires all entity names be present in the input ontology. Otherwise, it will complain as value missing and you won't be able to save the mapping.
 
-## STEP 5 - Creating Data Property Mapping
+## STEP 5 - Creating Data Property Assertion Mapping
 
-Next, we are going to add data properties to the previous mapping. Do a double-click to the mapping item and add this new extra text in the "Target (Triples Template)" parameter:
+Next, we are going to add some data property assertions to our previous mapping. Do a double-click in the mapping item and update it into:
 ```
 :{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE}
 ```
 
-> **Observe**: The ":productName" and ":price" are the data properties in our grocery ontology. The "{GROCERY_ITEM}" and "{PRICE}" are the column names in our database. Notice the colon `:` symbol indicating the default prefix label and the enclosing curly braces `{...}` indicating the column names.
+> **Note**: The `:productName` and `:price` are the data properties in our Grocery ontology. The `{GROCERY_ITEM}` and `{PRICE}` are the column references. Notice no prefix label is used in these references such that Ontop will generate a typed literal value instead of an IRI.
 
-> **Observe**: Use a semi-colon `;` to separate between mapping types.
+> **Note**: Use a semi-colon `;` character to separate between different mappings.
 
-## STEP 6 - Creating Object Property Mapping
+## STEP 6 - Creating Object Property Assertion Mapping
 
-And finally, we are going to add an object property to the same mapping by adding another extra text in the "Target (Triples Template)" parameter:
+Lastly, we are going to add an object property assertion to the same mapping. Do a double-click in the mapping item and update it into:
 ```
 :{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE} ; :isSoldByStore :{STORE_ID} . 
 ```
 
-> **Observe**: The ":isSoldByStore" is the object property in our grocery ontology. The "{STORE_ID}" is the column name in our database. Notice the colon `:` symbols in both property name and column name.
+> **Note**: The `:isSoldByStore` is the object property in our Grocery ontology. The `:{STORE_ID}` is the column reference. Notice the prefix label `:` in the reference.
 
-> **Observe**: You might now see the pattern in the mapping language, such that entity names must always be accompanied by a prefix label. The value for data property is always a literal so the mapping uses a direct use of the column name (i.e., no colon in the column reference). In contrast, the value for object property is always an IRI so the mapping requires a prefix label in its column reference notation.
+> **Note**: You might now see the pattern in the mapping language: 1) entity names are always accompanied by a prefix label, 2) the value for data property is always a typed literal so no prefix label in the column reference and 3) in contrast, the value for object property is always an IRI so the column reference requires a prefix label.
 
-> **Observe**: Use a period sign `.` to end the mapping.
+> **Note**: Use a period sign `.` to end the mapping.
 
 ## STEP 7 - Write Queries to Test the Mappings
 
@@ -136,7 +136,7 @@ SELECT * WHERE {
 }
 ```
 
-> **Observe**: If you get an error message saying "Quest must be started before using this feature" then it means you need to activate the reasoner first. Go to **Reasoner > Ontop 1.18.0** and then select **Reasoner > Start reasoner**.
+> **Note**: If you get an error message saying "Quest must be started before using this feature" then it means you need to activate the reasoner first. Go to **Reasoner > Ontop 1.18.0** and then select **Reasoner > Start reasoner**.
 
 You should get these following results:
 ```
@@ -150,9 +150,9 @@ You should get these following results:
 <http://protege.stanford.edu/ontologies/grocery-ontology/996-63-0993>
 ```
 
-> **Observe**: The returned string are in IRI as the result of adding the colon `:` in the mapping definition. Notice the default prefix for the default prefix label `:` is `http://protege.stanford.edu/ontologies/grocery-ontology/` (see the PREFIX definition in the query text).
+> **Note**: The returned string are the values for `?x` variable in the query. They are IRIs generated from the column reference notation `:{UPCA}`.
 
-Let's ask for some properties in the query and look at the returned results. You should get all the information about Walker's Shortbread following our single mapping definition.
+Let's ask for some properties in the query and look at the returned results.
 ```
 PREFIX : <http://protege.stanford.edu/ontologies/grocery-ontology/>
 SELECT * WHERE {
@@ -165,7 +165,7 @@ SELECT * WHERE {
 
 ## STEP 8 - Write More Mappings
 
-At this point, you might get an intuition about creating mappings in Ontop. To speed up things around, reopen the grocery ontology but this time make sure the Ontop mappings (posc-groceries.obda) and Query examples (posc-groceries.q) files are stored at the same location as the ontology file. Ontop will automatically load these files and you should see more mappings are presented there (i.e., total of 12 mappings).
+At this point, you might get an intuition about creating mappings in Ontop. To speed up things around, reopen the Grocery ontology but this time make sure the Ontop mappings (posc-groceries.obda) and Query examples (posc-groceries.q) files are stored in the same location as the ontology file. Ontop will automatically load these files and you should see more mappings in the "Mapping manager" tab (i.e., a total of 12 mappings).
 
 <img src="https://github.com/protegeproject/ontop-tutorial/raw/master/Ontop/grocery-ontop-mappings.png" width="700"/>
 
@@ -175,7 +175,7 @@ Feel free to have a pause here to learn those new mappings.
 
 Go to "Ontop SPARQL" tab and you should see 5 example queries. Run each one of them and feel free to study each query.
 
-> **Observe**: Look at "Example-03" query where it asks to show all grocery items. Notice that our mappings do not have a class declaration about GroceryItem. But our ontology says that all product items (e.g., Walker's Shortbread, Fudge Mint Cookies, and so on) are subclasses of GroceryItem and Ontop incorporates this knowledge to answer the query precisely. This is one of the key features that Ontop uses a reasoner for answering queries.
+> **Note**: Look at "Example-03" query where it asks to show all grocery items. Notice that our mappings do not have a class declaration about GroceryItem. But our ontology says that all product items (e.g., Walker's Shortbread, Fudge Mint Cookies, and so on) are subclasses of GroceryItem and Ontop incorporates this knowledge to answer the query precisely. This is one of the key features that Ontop uses a reasoner for answering queries.
 
 ## Conclusion
 
