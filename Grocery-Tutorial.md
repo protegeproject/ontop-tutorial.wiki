@@ -130,7 +130,7 @@ Open the Query tab by selecting **Window > Tabs > Ontop SPARQL**.
 
 Type this sample query below and select **Execute** to run the query execution.
 ```
-PREFIX : <http://protege.stanford.edu/ontologies/grocery-ontology/>
+PREFIX : <http://protege.stanford.edu/ontologies/groceries/>
 SELECT * WHERE {
    ?x a :WalkersShortbreadItem.
 }
@@ -140,21 +140,20 @@ SELECT * WHERE {
 
 You should get these following results:
 ```
-<http://protege.stanford.edu/ontologies/grocery-ontology/346-88-3329>	
-<http://protege.stanford.edu/ontologies/grocery-ontology/884-64-2537>	
-<http://protege.stanford.edu/ontologies/grocery-ontology/318-79-4626>	
-<http://protege.stanford.edu/ontologies/grocery-ontology/831-94-2390>	
-<http://protege.stanford.edu/ontologies/grocery-ontology/909-85-9836>	
-<http://protege.stanford.edu/ontologies/grocery-ontology/932-32-0897>	
-<http://protege.stanford.edu/ontologies/grocery-ontology/692-73-2197>	
-<http://protege.stanford.edu/ontologies/grocery-ontology/996-63-0993>
+<http://protege.stanford.edu/ontologies/groceries/809-74-4400>	
+<http://protege.stanford.edu/ontologies/groceries/224-19-6622>	
+<http://protege.stanford.edu/ontologies/groceries/921-84-3998>	
+<http://protege.stanford.edu/ontologies/groceries/712-26-7903>	
+<http://protege.stanford.edu/ontologies/groceries/597-94-5307>	
+<http://protege.stanford.edu/ontologies/groceries/997-95-7786>	
+<http://protege.stanford.edu/ontologies/groceries/451-67-4590>
 ```
 
 > **Note**: The returned string are the values for `?x` variable in the query. They are IRIs generated from the column reference notation `:{UPCA}`.
 
 Let's ask for some properties in the query and look at the returned results.
 ```
-PREFIX : <http://protege.stanford.edu/ontologies/grocery-ontology/>
+PREFIX : <http://protege.stanford.edu/ontologies/groceries/>
 SELECT * WHERE {
    ?x a :WalkersShortbreadItem;
       :productName ?productName;
