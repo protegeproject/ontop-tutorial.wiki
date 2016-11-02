@@ -91,7 +91,7 @@ To create a new mapping, select the **Create** button and fill out the parameter
 ```
 - Source (SQL Query):
 ```
-select * from CATALOG where GROCERY_ITEM = 'Walkers Shortbread'
+select * from CATALOG where GROCERY_ITEM = 'Walkers Shortbread' .
 ```
 
 > **Note**: It is better to know first your data. Typing the SQL query first and run **Test SQL Query** will give you the overview about the column names and the data values. Our SQL query will return you four columns, i.e., "UPCA", "GROCERY_ITEM", "STORE_ID", and "PRICE".
@@ -106,7 +106,7 @@ select * from CATALOG where GROCERY_ITEM = 'Walkers Shortbread'
 
 In this step, we are going to add some data property assertions to our previous mapping. Do a double-click in the mapping item and update it into:
 ```
-:{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE}
+:{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE} .
 ```
 
 > **Note**: The `:productName` and `:price` are the data properties in our Grocery ontology. The `{GROCERY_ITEM}` and `{PRICE}` are the column references. Notice no prefix label is used in these references such that Ontop will generate a typed literal value instead of an IRI.
