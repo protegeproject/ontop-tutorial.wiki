@@ -46,7 +46,9 @@ A browser window will appear with a welcoming page to H2 database. Fill out the 
 
 <img src="https://github.com/protegeproject/ontop-tutorial/raw/master/Ontop/posc-grocery-h2.png" width="700"/>
 
-You should be able to access our simple database and its 2 tables: "CATALOG" and "STORE".
+You should be able to access our simple database and check its two tables: "CATALOG" and "STORE" and the relationship.
+
+<img src="https://github.com/protegeproject/ontop-tutorial/raw/master/Ontop/posc-groceries-db-schema.png" width="600"/>
 
 ## STEP 1 - Starting Ontop
 
