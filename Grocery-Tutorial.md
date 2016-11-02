@@ -67,7 +67,7 @@ Select **OK** to finish and you should see the "H2 Driver" in the list with stat
 
 Select **OK** to close the Preferences dialog.
 
-## STEP 3 - Establish the Database Connection
+## STEP 3 - Establishing the Database Connection
 
 Return to the "Ontop Mappings" tab and make sure the sub-tab "Datasource manager" is selected. Fill out the connection parameters. You might be noticing that the values are similar to our previous H2 database setup.
 - Connection URL: `jdbc:h2:tcp://localhost/./data/posc-groceries`
@@ -79,7 +79,7 @@ Select the **Test Connection** and make sure you get a green message saying: "Co
 
 ## STEP 4 - Creating Class Assertion Mapping
 
-Go to the next sub-tab "Mapping manager" where we are going to create the mapping model. Ontop requires these mappings to understand the connection between the underlying data and the ontology.
+In this step, we are going to create a class assertion mapping. First, we need to go to the sub-tab "Mapping manager" to create a mapping model. Ontop requires this model so it can understand the connection between the underlying data and the ontology.
 
 To create a new mapping, select the **Create** button and fill out the parameters as below and select **Accept** to save.
 - Mapping ID: `Walkers Shortbread`
@@ -102,7 +102,7 @@ select * from CATALOG where GROCERY_ITEM = 'Walkers Shortbread'
 
 ## STEP 5 - Creating Data Property Assertion Mapping
 
-Next, we are going to add some data property assertions to our previous mapping. Do a double-click in the mapping item and update it into:
+In this step, we are going to add some data property assertions to our previous mapping. Do a double-click in the mapping item and update it into:
 ```
 :{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE}
 ```
@@ -113,7 +113,7 @@ Next, we are going to add some data property assertions to our previous mapping.
 
 ## STEP 6 - Creating Object Property Assertion Mapping
 
-Lastly, we are going to add an object property assertion to the same mapping. Do a double-click in the mapping item and update it into:
+In this step, we are going to add an object property assertion to the same mapping. Do a double-click in the mapping item and update it into:
 ```
 :{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE} ; :isSoldByStore :{STORE_ID} . 
 ```
@@ -162,7 +162,7 @@ SELECT * WHERE {
 }
 ```
 
-## STEP 8 - Write More Mappings
+## STEP 8 - Make More Mappings
 
 At this point, you might get an intuition about creating mappings in Ontop. To speed up things around, reopen the Grocery ontology but this time make sure the Ontop mappings (posc-groceries.obda) and Query examples (posc-groceries.q) files are stored in the same location as the ontology file. Ontop will automatically load these files and you should see more mappings in the "Mapping manager" tab (i.e., a total of 12 mappings).
 
@@ -170,7 +170,7 @@ At this point, you might get an intuition about creating mappings in Ontop. To s
 
 Feel free to have a pause here to learn those new mappings.
 
-## STEP 9 - Write More Queries
+## STEP 9 - Make More Queries
 
 Go to "Ontop SPARQL" tab and you should see 5 example queries. Run each one of them and feel free to study each query.
 
