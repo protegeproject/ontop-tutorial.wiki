@@ -113,11 +113,18 @@ In this step, we are going to add some data property assertions to our previous 
 
 > **Note**: Use a semi-colon `;` character to separate between different mappings.
 
+Furthermore, we can define the data type for our product price as a decimal as follows:
+```
+:{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE}^^xsd:decimal .
+```
+
+Ontop supports most of the standard data types specified by the [XML Schema: Datatypes](https://www.w3.org/TR/xmlschema-2/) specification.
+
 ## STEP 6 - Creating Object Property Assertion Mapping
 
 In this step, we are going to add an object property assertion to the same mapping. Do a double-click in the mapping item and update it into:
 ```
-:{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE} ; :isSoldByStore :{STORE_ID} . 
+:{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE}^^xsd:decimal ; :isSoldByStore :{STORE_ID} . 
 ```
 
 > **Note**: The `:isSoldByStore` is the object property in our Grocery ontology. The `:{STORE_ID}` is the column reference. Notice the prefix label `:` in the reference.
