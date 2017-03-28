@@ -177,13 +177,13 @@ At this point, you might get an intuition about creating mappings in Ontop. To s
 
 <img src="https://github.com/protegeproject/ontop-tutorial/raw/master/Ontop/grocery-ontop-mappings.png" width="700"/>
 
-Feel free to have a pause here to learn those new mappings.
+Do a pause here to learn how all those new mappings are constructed.
 
-## STEP 9 - Make More Queries
+## STEP 9 - Do More Queries
 
-Go to "Ontop SPARQL" tab and you should see 5 example queries. Run each one of them and feel free to study each query.
+Go to "Ontop SPARQL" tab and you should see 7 example queries. The examples are prepared in an incremental way such that you will notice a subtle difference in each query where I introduce a new feature of the query language. Run each one of them and play around with the language.
 
-> **Note**: Look at "Example-03" query where it asks to show all grocery items. Notice that our mappings do not have a class declaration about GroceryItem. But our ontology says that all product items (e.g., Walker's Shortbread, Fudge Mint Cookies, and so on) are subclasses of GroceryItem and Ontop incorporates this knowledge to answer the query precisely. This is one of the key features that Ontop uses a reasoner for answering queries.
+The complete reference to the SPARQL query language can be found [here](https://www.w3.org/TR/sparql11-query/).
 
 ## Conclusion
 
