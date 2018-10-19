@@ -16,8 +16,8 @@ The Ontop plugin is available through Protégé plugin auto-update, or by manual
 For the tutorial, you will need to download these files:
 - [Standalone Grocery database (in H2 database)](https://github.com/protegeproject/ontop-tutorial/raw/master/Ontop/posc-grocery-h2.zip) -- alternative URL: https://git.io/vPjyj
 - [Grocery ontology](https://raw.githubusercontent.com/protegeproject/ontop-tutorial/master/Ontop/posc-groceries.owl) -- alternative URL: https://git.io/vPjSU
-- (optional: key answers) [Ontop mappings](https://raw.githubusercontent.com/protegeproject/ontop-tutorial/master/Ontop/posc-groceries.obda) -- alternative URL: https://git.io/vPjS8
-- (optional: key answers) [Query examples](https://raw.githubusercontent.com/protegeproject/ontop-tutorial/master/Ontop/posc-groceries.q) -- alternative URL: https://git.io/vPjSB
+- (optional: key answers) [Ontop mappings](https://raw.githubusercontent.com/protegeproject/ontop-tutorial/master/Ontop/posc-groceries.obda) -- alternative URL: https://git.io/fxoIW
+- (optional: key answers) [Query examples](https://raw.githubusercontent.com/protegeproject/ontop-tutorial/master/Ontop/posc-groceries.q) -- alternative URL: https://git.io/fxoIc
 
 (Use "Save Link As..." from the right mouse click if the download doesn't happen immediately)
 
