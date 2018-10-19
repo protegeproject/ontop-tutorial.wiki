@@ -86,14 +86,14 @@ Click on the **Test Connection** button and make sure you get a green message sa
 In this step, we are going to create a class assertion mapping.
 
 Still, under the "Ontop Mappings" tab, go to the "Mapping manager" subtab and click on the **Create** button. Fill out the parameters as follows:
-- Mapping ID: `Walkers Shortbread`
+- Mapping ID: `Biscoff  Mapping`
 - Target (Triples Template):
 ```
-:{UPCA} a :WalkersShortbreadItem .
+:{UPCA} a :LotusBiscoffCookiesItem .
 ```
 - Source (SQL Query):
 ```
-select * from CATALOG where GROCERY_ITEM = 'Walkers Shortbread'
+select * from CATALOG where GROCERY_ITEM = 'Lotus Biscoff Cookies'
 ```
 
 > **Tip**: It is better to know first your data. Typing the SQL query first and run **Test SQL Query** will give you the whole picture of your target data source. It is important that we know exactly the column name so that we could map it to the graph model properly.
@@ -115,7 +115,7 @@ Open our previous mapping and modify the string to appear as follows:
 
 We can define the datatype for the product price as a decimal as following:
 ```
-:{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE}^^xsd:decimal .
+:{UPCA} a :LotusBiscoffCookiesItem ; :productName {GROCERY_ITEM} ; :price {PRICE}^^xsd:decimal .
 ```
 
 Ontop supports most of the standard data types specified by the [XML Schema: Datatypes](https://www.w3.org/TR/xmlschema-2/) specification.
@@ -126,7 +126,7 @@ In this step, we are going to create an object property assertion and again appe
 
 Open again our previous mapping and modify the string to appear as follows:
 ```
-:{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE}^^xsd:decimal ; :isSoldByStore :{STORE_ID} . 
+:{UPCA} a :LotusBiscoffCookiesItem ; :productName {GROCERY_ITEM} ; :price {PRICE}^^xsd:decimal ; :isSoldByStore :{STORE_ID} . 
 ```
 
 > **Explanation**: The `:isSoldByStore` is the object property from the Grocery ontology. The `:{STORE_ID}` is the column reference that will provide the value for the object property. Notice colon character `:` that shows the final value will be a unique identifier.
@@ -139,11 +139,11 @@ Type (or copy-and-paste) this sample query below and click the **Execute** butto
 ```
 PREFIX : <http://protege.stanford.edu/ontologies/groceries/>
 SELECT * WHERE {
-   ?x a :WalkersShortbreadItem.
+   ?x a :LotusBiscoffCookiesItem.
 }
 ```
 
-If you get an error message saying "Quest must be started before using this feature" then it means the reasoner is still inactive. Go to the menu bar and select **Reasoner > Ontop 1.18.0** and then select **Reasoner > Start reasoner**.
+If you get an error message saying "Quest must be started before using this feature" then it means the reasoner is still inactive. Go to the menu bar and select **Reasoner > Ontop 1.18.1** and then select **Reasoner > Start reasoner**.
 
 You should get these 7 results as the following:
 ```
@@ -162,7 +162,7 @@ Let's add more properties in the query and look at the returned results.
 ```
 PREFIX : <http://protege.stanford.edu/ontologies/groceries/>
 SELECT * WHERE {
-   ?x a :WalkersShortbreadItem;
+   ?x a :LotusBiscoffCookiesItem;
       :productName ?productName;
       :price ?price;
       :isSoldByStore ?store .
