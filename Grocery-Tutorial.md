@@ -135,7 +135,7 @@ Open again our previous mapping and modify the string to appear as follows:
 
 Open the Query tab for the first time by selecting **Window > Tabs > Ontop SPARQL** at the menu bar.
 
-Type (or copy-and-paste) this sample query below and click the **Execute** button to evaluate the query.
+Type (or copy-and-paste) this sample query below asking all instances of LotusBiscoffCookiesItem and click the **Execute** button to evaluate the query.
 ```
 PREFIX : <http://protege.stanford.edu/ontologies/groceries/>
 SELECT * WHERE {
@@ -145,15 +145,16 @@ SELECT * WHERE {
 
 If you get an error message saying "Quest must be started before using this feature" then it means the reasoner is still inactive. Go to the menu bar and select **Reasoner > Ontop 1.18.1** and then select **Reasoner > Start reasoner**.
 
-You should get these 7 results as the following:
+You should get these 8 results as the following:
 ```
-<http://protege.stanford.edu/ontologies/groceries/809-74-4400>	
-<http://protege.stanford.edu/ontologies/groceries/224-19-6622>	
-<http://protege.stanford.edu/ontologies/groceries/921-84-3998>	
-<http://protege.stanford.edu/ontologies/groceries/712-26-7903>	
-<http://protege.stanford.edu/ontologies/groceries/597-94-5307>	
-<http://protege.stanford.edu/ontologies/groceries/997-95-7786>	
-<http://protege.stanford.edu/ontologies/groceries/451-67-4590>
+<http://protege.stanford.edu/ontologies/groceries/127-20-5192>	
+<http://protege.stanford.edu/ontologies/groceries/893-01-0044>	
+<http://protege.stanford.edu/ontologies/groceries/817-37-4192>	
+<http://protege.stanford.edu/ontologies/groceries/746-52-9582>	
+<http://protege.stanford.edu/ontologies/groceries/796-45-1480>	
+<http://protege.stanford.edu/ontologies/groceries/511-98-7164>	
+<http://protege.stanford.edu/ontologies/groceries/616-03-1251>	
+<http://protege.stanford.edu/ontologies/groceries/262-29-2035>
 ```
 
 Notice that the returned strings above are the unique identifiers for each Walkers Shortbread item. They are called IRIs and are generated from the column reference `:{UPCA}` in our Triple Template. The IRIs are simply created by appending the default prefix `http://protege.stanford.edu/ontologies/groceries/` and the UPCA column values.
