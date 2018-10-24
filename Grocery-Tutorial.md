@@ -108,7 +108,7 @@ In this step, we are going to create two data property assertions and append the
 
 Open our previous mapping and modify the string to appear as follows:
 ```
-:{UPCA} a :WalkersShortbreadItem ; :productName {GROCERY_ITEM} ; :price {PRICE} .
+:{UPCA} a : LotusBiscoffCookiesItem ; :productName {GROCERY_ITEM} ; :price {PRICE} .
 ```
 
 > **Explanation**: The `:productName` and `:price` are the data properties from the Grocery ontology. The `{GROCERY_ITEM}` and `{PRICE}` are the column references such that each column reference will provide the values for the corresponding data property.
@@ -157,7 +157,7 @@ You should get these 8 results as the following:
 <http://protege.stanford.edu/ontologies/groceries/262-29-2035>
 ```
 
-Notice that the returned strings above are the unique identifiers for each Walkers Shortbread item. They are called IRIs and are generated from the column reference `:{UPCA}` in our Triple Template. The IRIs are simply created by appending the default prefix `http://protege.stanford.edu/ontologies/groceries/` and the UPCA column values.
+Notice that the returned strings above are the unique identifiers for each Biscoff Cookies item. They are called IRIs and are generated from the column reference `:{UPCA}` in our Triple Template. The IRIs are simply created by appending the default prefix `http://protege.stanford.edu/ontologies/groceries/` and the UPCA column values.
 
 Let's add more properties in the query and look at the returned results.
 ```
