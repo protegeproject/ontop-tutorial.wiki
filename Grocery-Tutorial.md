@@ -185,7 +185,7 @@ Go to "Ontop SPARQL" tab and you should see 7 example queries. These query examp
 To learn more about the query language features, please look at the SPARQL language specification [here](https://www.w3.org/TR/sparql11-query/).
 
 ## Deploying Ontop as a Service API
-Please [refer to the official documentation](https://github.com/ontop/ontop/wiki/ObdalibSPARQLendpoint) to learn how deploying Ontop on a web server.
+Please [refer to the official documentation](https://github.com/ontop/ontop-tutorial/blob/master/endpoint/endpoint-tomcat.md) to learn how deploying Ontop on a web server.
 
 **API Documentation**
 
