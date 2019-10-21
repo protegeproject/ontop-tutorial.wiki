@@ -188,11 +188,17 @@ To learn more about the query language features, please look at the SPARQL langu
 
 Ontop provides a non-intrusive solution for businesses that would like to add a semantic layer into their existing data storage. The solution is more cost-effective for the early adopters in triplestore with better knowledge in SQL databases. The concept of ontology-based data access that Ontop is bringing is one of the best solutions for data integration. 
 
-## Sample Prototype
+## Deploying Ontop as a Service API
+Please [refer to the official documentation](https://github.com/ontop/ontop/wiki/ObdalibSPARQLendpoint) to learn how deploying Ontop on a web server.
 
-The EU Optique project is one big user that uses Ontop (or ontology-based data access in general) to create a semantic data integration platform. You can access the demo here: http://optique-northwind.fluidops.net/ and login with username `demo` and password `demo`.
+**API Documentation**
 
-The demo application has a very limited access but you could try their Visual SPARQL tool at "VQS" menu item. Use the default settings and load the interface.
+| Attribute | Description |
+| ------------- | ------------- |
+| queryLn  | _string_. A constant value: `SPARQL`  |
+| query  | _string_. The SPARQL query string  |
+| limit_query | _integer_. The upper limit of number of results (0 = unlimited) |
+| infer | _boolean_. Should the inference engine (i.e., the reasoner) be used? |
 
 ## Help and Support
 
