@@ -184,10 +184,6 @@ Go to "Ontop SPARQL" tab and you should see 7 example queries. These query examp
 
 To learn more about the query language features, please look at the SPARQL language specification [here](https://www.w3.org/TR/sparql11-query/).
 
-## Conclusion
-
-Ontop provides a non-intrusive solution for businesses that would like to add a semantic layer into their existing data storage. The solution is more cost-effective for the early adopters in triplestore with better knowledge in SQL databases. The concept of ontology-based data access that Ontop is bringing is one of the best solutions for data integration. 
-
 ## Deploying Ontop as a Service API
 Please [refer to the official documentation](https://github.com/ontop/ontop/wiki/ObdalibSPARQLendpoint) to learn how deploying Ontop on a web server.
 
@@ -200,9 +196,13 @@ Please [refer to the official documentation](https://github.com/ontop/ontop/wiki
 | limit_query | _integer_. The upper limit of number of results (0 = unlimited) |
 | infer | _boolean_. Should the inference engine (i.e., the reasoner) be used? |
 
+## Conclusion
+
+Ontop provides a non-intrusive solution for businesses that would like to add a semantic layer into their existing data storage. The solution is more cost-effective for the early adopters in triplestore with better knowledge in SQL databases. The concept of ontology-based data access that Ontop is bringing is one of the best solutions for data integration. 
+
 ## Help and Support
 
-Ontop is an open source project managed by the Knowledge Representation and Database ([KRDB Research Centre](http://www.inf.unibz.it/krdb/)) in Italy.
+Ontop is an open-source project managed by the Knowledge Representation and Database ([KRDB Research Centre](http://www.inf.unibz.it/krdb/)) in Italy.
 
 If you have questions about Ontop and Ontology-based Data Access, please address to https://groups.google.com/d/forum/ontop4obda
 
