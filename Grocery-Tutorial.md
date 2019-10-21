@@ -207,6 +207,7 @@ Ontop is an open-source project managed by the Knowledge Representation and Data
 If you have questions about Ontop and Ontology-based Data Access, please address to https://groups.google.com/d/forum/ontop4obda
 
 Official website: http://ontop.inf.unibz.it/
+
 Ontop tutorial page: https://github.com/ontop/ontop-tutorial
 
 
